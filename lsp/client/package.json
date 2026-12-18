@@ -8,9 +8,9 @@
     "watch": "tsc -b -w"
   },
   "dependencies": {
-    "vscode-languageclient": "^9.0.1"
+    "vscode-languageclient": "^12.0.0"
   },
   "devDependencies": {
-    "@types/vscode": "^1.109.0"
+    "@types/vscode": "^1.150.0"
   }
 }
