@@ -1,53 +1,25 @@
-import treesitter from 'eslint-config-treesitter';
 import eslintJs from '@eslint/js';
+import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 const sharedRules = {
+  curly: ['error', 'multi-line'],
+  'guard-for-in': 'error',
   'max-params': ['error', 6],
-};
-
-// Rules from treesitter/jsdoc configs that conflict with Prettier or TS
-const treesitterOverrides = {
-  indent: 'off',
-  quotes: 'off',
-  semi: 'off',
-  'comma-dangle': 'off',
-  'object-curly-spacing': 'off',
-  'operator-linebreak': 'off',
-  'quote-props': 'off',
-  'space-before-function-paren': 'off',
-  'block-spacing': 'off',
-  'brace-style': 'off',
-  'comma-spacing': 'off',
-  'keyword-spacing': 'off',
-  'key-spacing': 'off',
-  'no-trailing-spaces': 'off',
-  'no-multiple-empty-lines': 'off',
-  'no-multi-spaces': 'off',
-  'padded-blocks': 'off',
-  'semi-spacing': 'off',
-  'array-bracket-spacing': 'off',
-  'computed-property-spacing': 'off',
-  'func-call-spacing': 'off',
-  'space-before-blocks': 'off',
-  'switch-colon-spacing': 'off',
-  'arrow-parens': 'off',
-  'generator-star-spacing': 'off',
-  'rest-spread-spacing': 'off',
-  'yield-star-spacing': 'off',
-  'jsdoc/require-jsdoc': 'off',
-  'jsdoc/require-param': 'off',
-  'jsdoc/require-param-type': 'off',
-  'jsdoc/require-returns-type': 'off',
-  'jsdoc/check-param-names': 'off',
-  'jsdoc/tag-lines': 'off',
-  'one-var': 'off',
-  'max-len': 'off',
+  'new-cap': 'error',
+  'no-caller': 'error',
+  'no-extend-native': 'error',
+  'no-extra-bind': 'error',
+  'no-invalid-this': 'error',
+  'no-multi-str': 'error',
+  'no-new-wrappers': 'error',
+  'no-object-constructor': 'error',
+  'no-throw-literal': 'error',
+  'prefer-const': ['error', { destructuring: 'all' }],
+  'prefer-promise-reject-errors': 'error',
 };
 
 export default [
-  // Tree-sitter config for grammar.js and other JS files
-  ...treesitter,
   {
     ignores: [
       '**/node_modules/**',
@@ -60,6 +32,11 @@ export default [
   {
     files: ['**/*.js', '**/*.mjs'],
     rules: {
+      ...eslintJs.configs.recommended.rules,
+      'no-array-constructor': 'error',
+      'no-var': 'error',
+      'prefer-rest-params': 'error',
+      'prefer-spread': 'error',
       'no-unused-vars': [
         'error',
         {
@@ -68,8 +45,29 @@ export default [
           caughtErrorsIgnorePattern: '^_',
         },
       ],
-      ...treesitterOverrides,
       ...sharedRules,
+    },
+  },
+  {
+    files: ['**/*.js'],
+    languageOptions: { sourceType: 'commonjs', globals: globals.node },
+  },
+  {
+    files: ['**/*.mjs'],
+    languageOptions: { globals: globals.nodeBuiltin },
+  },
+  {
+    files: ['grammar.js'],
+    languageOptions: {
+      globals: {
+        alias: 'readonly',
+        choice: 'readonly',
+        grammar: 'readonly',
+        optional: 'readonly',
+        repeat: 'readonly',
+        repeat1: 'readonly',
+        seq: 'readonly',
+      },
     },
   },
   // TypeScript config for js/ and lsp/
@@ -83,7 +81,6 @@ export default [
           { argsIgnorePattern: '^_' },
         ],
         '@typescript-eslint/no-explicit-any': 'off',
-        ...treesitterOverrides,
         ...sharedRules,
       },
     },

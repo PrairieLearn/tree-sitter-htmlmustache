@@ -3,16 +3,6 @@ packages:
   - 'lsp/client'
   - 'lsp/server'
 
-overrides:
-  # The Tree-sitter preset requests JSDoc 50, which does not support ESLint 10.
-  eslint-config-treesitter>eslint-plugin-jsdoc: ^65.8.3
-
-packageExtensions:
-  # The preset imports globals without declaring it.
-  eslint-config-treesitter@1.0.2:
-    dependencies:
-      globals: ^17.15.0
-
 allowBuilds:
   esbuild: true
   tree-sitter: true

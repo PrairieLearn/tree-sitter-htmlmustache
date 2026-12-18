@@ -10,4 +10,6 @@ module.exports =
 
 try {
   module.exports.nodeTypeInfo = require('../../src/node-types.json');
-} catch (_) {}
+} catch {
+  // The native binding can still parse without the generated node type metadata.
+}
