@@ -378,17 +378,14 @@
     "build:production": "pnpm run clean && node esbuild.mjs --production",
     "typecheck": "pnpm --filter htmlmustache-lsp-client exec tsc --noEmit && pnpm --filter htmlmustache-lsp-server exec tsc --noEmit",
     "watch": "pnpm run prebuild && node esbuild.mjs --watch",
-    "lint": "eslint ./client/src ./server/src",
+    "lint": "pnpm -w run lint lsp",
     "test": "pnpm --filter htmlmustache-lsp-server run test",
     "test:watch": "pnpm --filter htmlmustache-lsp-server run test:watch",
     "test:e2e": "pnpm run build && node ./client/out/test/runTest.js"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
-    "eslint": "^10.17.0",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript": "^6.0.3"
   }
 }

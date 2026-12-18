@@ -89,19 +89,16 @@
     }
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
-    "eslint": "^10.17.0",
-    "globals": "^17.15.0",
     "node-gyp": "^13.2.0",
+    "oxlint": "^1.98.0",
     "parsel-js": "^1.2.3",
     "prettier": "^3.10.3",
     "tree-sitter": "^0.25.1",
     "tree-sitter-cli": "^0.27.3",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   },
   "scripts": {
@@ -110,7 +107,7 @@
     "build:js": "node esbuild.config.mjs && tsc -p js/tsconfig.json",
     "prepack": "tree-sitter build --wasm && npm run generate:ast-types && npm run generate:config-schema && npm run build:js",
     "check": "node dist/cli/main.js check",
-    "lint": "eslint .",
+    "lint": "oxlint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prestart": "tree-sitter build --wasm",

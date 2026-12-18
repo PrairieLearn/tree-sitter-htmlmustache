@@ -911,14 +911,6 @@ describe('Custom Code Tag Indentation', () => {
 });
 
 describe('Format Ignore', () => {
-  function format(content: string, options: FormattingOptions = defaultOptions): string {
-    const tree = parseText(content);
-    const document = createMockDocument(content);
-    const edits = formatDocument(tree, document, options);
-    expect(edits.length).toBe(1);
-    return edits[0].newText;
-  }
-
   it('ignores the next node with HTML comment', () => {
     const input = '<!-- htmlmustache-ignore -->\n<div   class="a"   id="b"  >\n  badly   formatted\n</div>';
     const result = format(input);

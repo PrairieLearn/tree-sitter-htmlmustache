@@ -617,21 +617,21 @@ export function formatMustacheSection(
       groupBlankLine = false;
     };
 
-    for (const node of contentNodes) {
-      if (lastNodeEnd >= 0 && node.startIndex > lastNodeEnd) {
+    for (const child of contentNodes) {
+      if (lastNodeEnd >= 0 && child.startIndex > lastNodeEnd) {
         const gap = context.document
           .getText()
-          .slice(lastNodeEnd, node.startIndex);
+          .slice(lastNodeEnd, child.startIndex);
         if ((gap.match(/\n/g) || []).length >= 2) {
           pendingBlankLine = true;
         }
       }
 
-      if (node.type === 'html_erroneous_end_tag') {
+      if (child.type === 'html_erroneous_end_tag') {
         emitGroup();
         if (pendingBlankLine) parts.push('\n');
         pendingBlankLine = false;
-        const formatted = formatNode(node, context);
+        const formatted = formatNode(child, context);
         const depth = Math.max(0, virtualDepth);
         parts.push(
           depth > 0
@@ -644,9 +644,9 @@ export function formatMustacheSection(
           groupBlankLine = pendingBlankLine;
           pendingBlankLine = false;
         }
-        groupNodes.push(node);
+        groupNodes.push(child);
       }
-      lastNodeEnd = node.endIndex;
+      lastNodeEnd = child.endIndex;
     }
     emitGroup();
     parts.push(hardline);
