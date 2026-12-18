@@ -388,8 +388,7 @@
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-compiler": "npm:typescript@^7.0.2",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0"
   }
 }
