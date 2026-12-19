@@ -21,6 +21,19 @@
   "vsce": {
     "dependencies": false
   },
+  "files": [
+    "LICENSE",
+    "icon.png",
+    "icons/mustache.svg",
+    "language-configuration.json",
+    "syntaxes/htmlmustache.tmLanguage.json",
+    "tree-sitter-htmlmustache.wasm",
+    "client/out/extension.js",
+    "server/out/server.mjs",
+    "server/out/one_ini_bg.wasm",
+    "server/out/onig.wasm",
+    "server/out/web-tree-sitter.wasm"
+  ],
   "categories": [
     "Programming Languages"
   ],
