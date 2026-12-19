@@ -9,19 +9,14 @@ import {
 } from 'vscode-languageclient/node';
 
 let client: LanguageClient;
-const outputChannel = window.createOutputChannel('HTML Mustache');
-
-function log(message: string) {
-  const timestamp = new Date().toISOString();
-  outputChannel.appendLine(`[${timestamp}] ${message}`);
-}
+const outputChannel = window.createOutputChannel('HTML Mustache', { log: true });
 
 /**
  * Find a TextMate grammar file for a given scope name from VS Code's installed extensions.
  * Searches all extensions for grammar contributions matching the scope name.
  */
 function findTextMateGrammar(scopeName: string): { content: string; format: 'json' | 'plist' } | null {
-  log(`Finding TextMate grammar for scope: ${scopeName}`);
+  outputChannel.info(`Finding TextMate grammar for scope: ${scopeName}`);
   for (const ext of extensions.all) {
     const pkg = ext.packageJSON;
     const grammars = pkg?.contributes?.grammars;
@@ -30,30 +25,30 @@ function findTextMateGrammar(scopeName: string): { content: string; format: 'jso
     for (const grammar of grammars) {
       if (grammar.scopeName === scopeName && grammar.path) {
         const grammarPath = path.join(ext.extensionPath, grammar.path);
-        log(`Found grammar match in ${ext.id}: ${grammarPath}`);
+        outputChannel.info(`Found grammar match in ${ext.id}: ${grammarPath}`);
         try {
           const content = fs.readFileSync(grammarPath, 'utf-8');
           const format = grammarPath.endsWith('.json') ? 'json' : 'plist';
-          log(`Read grammar: ${content.length} chars, format=${format}`);
+          outputChannel.info(`Read grammar: ${content.length} chars, format=${format}`);
           return { content, format };
         } catch (e) {
-          log(`Failed to read grammar file: ${grammarPath}: ${e}`);
+          outputChannel.info(`Failed to read grammar file: ${grammarPath}: ${e}`);
         }
       }
     }
   }
-  log(`No grammar found for scope: ${scopeName}`);
+  outputChannel.info(`No grammar found for scope: ${scopeName}`);
   return null;
 }
 
 export function activate(context: ExtensionContext) {
-  log('Extension activating...');
+  outputChannel.info('Extension activating...');
 
   // Path to the server module (ESM format for web-tree-sitter compatibility)
   const serverModule = context.asAbsolutePath(
     path.join('server', 'out', 'server.mjs')
   );
-  log(`Server module path: ${serverModule}`);
+  outputChannel.info(`Server module path: ${serverModule}`);
 
   // Server options - run the server as a Node process
   const serverOptions: ServerOptions = {
@@ -84,7 +79,7 @@ export function activate(context: ExtensionContext) {
     outputChannel: outputChannel,
   };
 
-  log('Creating language client...');
+  outputChannel.info('Creating language client...');
 
   // Create and start the client
   client = new LanguageClient(
@@ -148,23 +143,23 @@ export function activate(context: ExtensionContext) {
     try {
       return findTextMateGrammar(params.scopeName);
     } catch (e) {
-      log(`Failed to find grammar for ${params.scopeName}: ${e}`);
+      outputChannel.info(`Failed to find grammar for ${params.scopeName}: ${e}`);
       return null;
     }
   });
 
   // Start the client, which also starts the server
-  log('Starting language client...');
+  outputChannel.info('Starting language client...');
   client.start().then(
     () => {
-      log('Language client started successfully');
+      outputChannel.info('Language client started successfully');
     },
     (error) => {
-      log(`Failed to start language client: ${error}`);
+      outputChannel.info(`Failed to start language client: ${error}`);
     }
   );
 
-  log('Extension activated');
+  outputChannel.info('Extension activated');
 }
 
 export function deactivate(): Thenable<void> | undefined {

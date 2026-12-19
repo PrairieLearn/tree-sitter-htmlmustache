@@ -1,4 +1,4 @@
-import type { FormattingOptions } from 'vscode-languageserver/node.js';
+import type { FormattingOptions } from 'vscode-languageserver/node';
 
 import type { FormatDocumentParams } from '../../../../js/formatter/document.js';
 import {

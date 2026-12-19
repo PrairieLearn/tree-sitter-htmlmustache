@@ -1,0 +1,65 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "**/out/**",
+    "**/dist/**",
+    "src/**",
+    "js/parser/nodeTypes.generated.ts"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "no-underscore-dangle": "off",
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/no-array-reverse": "off",
+    "unicorn/no-array-sort": "off",
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_"
+      }
+    ],
+    "no-var": "error",
+    "prefer-const": "error",
+    "no-throw-literal": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.js", "**/*.mjs"],
+      "env": {
+        "node": true
+      },
+      "rules": {
+        "no-undef": "error"
+      }
+    },
+    {
+      "files": ["grammar.js"],
+      "globals": {
+        "alias": "readonly",
+        "choice": "readonly",
+        "grammar": "readonly",
+        "optional": "readonly",
+        "repeat": "readonly",
+        "repeat1": "readonly",
+        "seq": "readonly"
+      },
+      "rules": {
+        "no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "^[$_]$"
+          }
+        ]
+      }
+    },
+    {
+      "files": ["js/cli/check.test.ts", "lsp/server/test/schemaWalker.test.ts"],
+      "rules": {
+        "unicorn/no-thenable": "off"
+      }
+    }
+  ]
+}

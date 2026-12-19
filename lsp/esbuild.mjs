@@ -10,7 +10,7 @@ const sharedOptions = {
   minify: production,
   sourcemap: !production,
   platform: 'node',
-  target: 'node18',
+  target: 'node22',
   external: ['vscode'],
 };
 

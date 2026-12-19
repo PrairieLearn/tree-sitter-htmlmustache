@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=62.4", "wheel"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,7 +9,6 @@ version = "1.4.4"
 keywords = ["incremental", "parsing", "tree-sitter", "html", "mustache", "handlebars"]
 classifiers = [
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Topic :: Software Development :: Compilers",
   "Topic :: Text Processing :: Linguistic",
   "Typing :: Typed",
@@ -18,7 +17,7 @@ authors = [
   { name = "Peter Stenger" },
 ]
 requires-python = ">=3.10"
-license.text = "MIT"
+license = "MIT"
 readme = "README.md"
 
 [project.urls]
@@ -26,7 +25,7 @@ Homepage = "https://github.com/prairielearn/tree-sitter-htmlmustache"
 Issues = "https://github.com/prairielearn/tree-sitter-htmlmustache/issues"
 
 [project.optional-dependencies]
-core = ["tree-sitter~=0.24"]
+core = ["tree-sitter~=0.26"]
 
 [tool.cibuildwheel]
 build = "cp310-*"
