@@ -1,6 +1,6 @@
 {
   "name": "@prairielearn/tree-sitter-htmlmustache",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "description": "HTML with Mustache/Handlebars template syntax grammar for tree-sitter",
   "repository": {
     "type": "git",
